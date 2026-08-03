@@ -32,25 +32,22 @@ for taskname, data in pairs(Rooms) do
     end
 end
 
--- 从表A中移除表B和表C中的所有元素，返回新表
+-- 取表A和BC的差集
 local function RemoveElementsFromA(A, B, C)
-    -- 创建合并的哈希集合（包含B和C的所有元素）
+
     local setBC = {}
-    
-    -- 添加表B的元素
+
     for _, v in ipairs(B) do
         setBC[v] = true
     end
-    
-    -- 添加表C的元素
+
     for _, v in ipairs(C) do
         setBC[v] = true
     end
-    
-    -- 创建新表存储过滤后的元素
+
     local result = {}
     for _, v in ipairs(A) do
-        if not setBC[v] then  -- 只保留不在B或C中的元素
+        if not setBC[v] then
             table.insert(result, v)
         end
     end
