@@ -6,7 +6,7 @@ local function translate(String)  -- use this fn can be automatically translated
 end
 
 --The name of the mod displayed in the 'mods' screen.
-name = translate({en = "The Better Biomes", zh = "更好的地形(地图)"})
+name = translate({en = "Better Biomes", zh = "更好的地形(地图)"})
 
 --A description of the mod.
 description = translate({

@@ -12,102 +12,180 @@ local AddTaskPreInit = AddTaskPreInit
 local Rooms = {
     ["Sacred"] = {
         enable = GetModConfigData("TheLargestSacred"),
-        room_choices = {
-            ["SacredBarracks"] = function() return 2 end,
-            ["Bishops"] = function() return 2 end,
-            ["Spiral"] = function() return 2 end,
-            ["BrokenAltar"] = function() return 2 end,
-            ["PitRoom"] = 2,
-        },
     },
 }
 
 for taskname, data in pairs(Rooms) do
     if data.enable then
         AddTaskPreInit(taskname, function(task)
-            for room, num in pairs(data.room_choices) do
-                task.room_choices[room] = num
+            if type(task.room_choices) ~= "table" then
+                return
+            end
+
+            local original_random = math.random
+            local max_counts = {}
+
+            local success, err = pcall(function()
+                math.random = function(min, max)
+                    if min == nil then
+                        return original_random()
+                    elseif max == nil then
+                        return min
+                    end
+
+                    return max
+                end
+
+                for room, count in pairs(task.room_choices) do
+                    if type(count) == "function" then
+                        max_counts[room] = count()
+                    end
+                end
+
+                for room, count in pairs(max_counts) do
+                    local max_count = count
+                    task.room_choices[room] = function()
+                        return max_count
+                    end
+                end
+            end)
+
+            math.random = original_random
+
+            if not success then
+                error(err)
             end
         end)
     end
 end
 
--- 取表A和BC的差集
-local function RemoveElementsFromA(A, B, C)
-
-    local setBC = {}
-
-    for _, v in ipairs(B) do
-        setBC[v] = true
-    end
-
-    for _, v in ipairs(C) do
-        setBC[v] = true
-    end
-
-    local result = {}
-    for _, v in ipairs(A) do
-        if not setBC[v] then
-            table.insert(result, v)
-        end
-    end
-    return result
-end
-
-local forest_tasks = {}
-local forest_cannottasks = {}
-local caves_tasks = {}
-local caves_cannottasks = {}
-
 local tasks = {
-    forest = {
-        ["MacTusk"] = "The hunters",
-        ["KillerBee"] = "Killer bees!",
-        ["SecondaryDeciduous"] = "Mole Colony Deciduous",
-        ["SecondaryMeteor"] = "Make a Beehat",
-    },
-    caves = {
-        ["MoreAltars"] = "MoreAltars",
-        ["SacredDanger"] = "SacredDanger",
-        ["MilitaryPits"] = "MilitaryPits",
-        ["MuddySacred"] = "MuddySacred",
-    },
+    {id = "Badlands", location = "forest", describe = "Badlands/恶地群系", type = "required", force = false},
+    {id = "Beeeees!", location = "forest", describe = "Beeeees!/蜂王平原群系", type = "required", force = false},
+    {id = "Dig that rock", location = "forest", describe = "Dig that rock/混合地群系", type = "required", force = false},
+    {id = "For a nice walk", location = "forest", describe = "For a nice walk/曼德拉草森林群系", type = "required", force = false},
+    {id = "Forest hunters", location = "forest", describe = "Forest hunters/海象森林群系", type = "required", force = false},
+    {id = "Great Plains", location = "forest", describe = "Great Plains/大草原群系", type = "required", force = false},
+    {id = "Lightning Bluff", location = "forest", describe = "Lightning Bluff/绿洲沙漠群系", type = "required", force = false},
+    {id = "Make a pick", location = "forest", describe = "Make a pick/出生地群系", type = "required", force = false},
+    {id = "MoonIsland_Baths", location = "forest", describe = "Moon Island Baths/月岛浴场群系", type = "required", force = false},
+    {id = "MoonIsland_Beach", location = "forest", describe = "Moon Island Beach/月岛海滩群系", type = "required", force = false},
+    {id = "MoonIsland_Forest", location = "forest", describe = "Moon Island Forest/月岛森林群系", type = "required", force = false},
+    {id = "MoonIsland_IslandShards", location = "forest", describe = "Moon Island Island Shards/月岛碎片群系", type = "required", force = false},
+    {id = "MoonIsland_Mine", location = "forest", describe = "Moon Island Mine/月岛矿区群系", type = "required", force = false},
+    {id = "Speak to the king", location = "forest", describe = "Speak to the king/猪王树林群系", type = "required", force = false},
+    {id = "Squeltch", location = "forest", describe = "Squeltch/大沼泽群系", type = "required", force = false},
+
+    {id = "Befriend the pigs", location = "forest", describe = "Befriend the pigs/猪村森林群系", type = "optional", force = false},
+    {id = "Frogs and bugs", location = "forest", describe = "Frogs and bugs/蜜蜂池塘区群系", type = "optional", force = false},
+    {id = "Kill the spiders", location = "forest", describe = "Kill the spiders/蜘蛛矿区群系", type = "optional", force = false},
+    {id = "Killer bees!", location = "forest", describe = "Killer bees!/杀人蜂平原群系", type = "optional", force = GetModConfigData("KillerBee")},
+    {id = "Magic meadow", location = "forest", describe = "Magic meadow/森林池塘区群系", type = "optional", force = false},
+    {id = "Make a Beehat", location = "forest", describe = "Make a Beehat/繁花陨石区群系", type = "optional", force = GetModConfigData("SecondaryMeteor")},
+    {id = "Mole Colony Deciduous", location = "forest", describe = "Mole Colony Deciduous/鼹鼠桦树林群系", type = "optional", force = GetModConfigData("SecondaryDeciduous")},
+    {id = "Mole Colony Rocks", location = "forest", describe = "Mole Colony Rocks/大矿区群系", type = "optional", force = false},
+    {id = "MooseBreedingTask", location = "forest", describe = "Moose Breeding Task/麋鹿鹅繁殖地群系", type = "optional", force = false},
+    {id = "The hunters", location = "forest", describe = "The hunters/海象平原群系", type = "optional", force = GetModConfigData("MacTusk")},
+
+    {id = "ArchiveMaze", location = "cave", describe = "Archive Maze/远古档案馆群系", type = "required", force = false},
+    {id = "AtriumMaze", location = "cave", describe = "Atrium Maze/中庭群系", type = "required", force = false},
+    {id = "BigBatCave", location = "cave", describe = "Big Bat Cave/大蝙蝠洞群系", type = "required", force = false},
+    {id = "BlueForest", location = "cave", describe = "Blue Forest/蓝蘑菇森林群系", type = "required", force = false},
+    {id = "CaveExitTask1", location = "cave", describe = "Cave Exit Task 1/洞穴入口一群系", type = "required", force = false},
+    {id = "CaveExitTask10", location = "cave", describe = "Cave Exit Task 10/洞穴入口十群系", type = "required", force = false},
+    {id = "CaveExitTask2", location = "cave", describe = "Cave Exit Task 2/洞穴入口二群系", type = "required", force = false},
+    {id = "CaveExitTask3", location = "cave", describe = "Cave Exit Task 3/洞穴入口三群系", type = "required", force = false},
+    {id = "CaveExitTask4", location = "cave", describe = "Cave Exit Task 4/洞穴入口四群系", type = "required", force = false},
+    {id = "CaveExitTask5", location = "cave", describe = "Cave Exit Task 5/洞穴入口五群系", type = "required", force = false},
+    {id = "CaveExitTask6", location = "cave", describe = "Cave Exit Task 6/洞穴入口六群系", type = "required", force = false},
+    {id = "CaveExitTask7", location = "cave", describe = "Cave Exit Task 7/洞穴入口七群系", type = "required", force = false},
+    {id = "CaveExitTask8", location = "cave", describe = "Cave Exit Task 8/洞穴入口八群系", type = "required", force = false},
+    {id = "CaveExitTask9", location = "cave", describe = "Cave Exit Task 9/洞穴入口九群系", type = "required", force = false},
+    {id = "CentipedeCaveTask", location = "cave", describe = "Centipede Cave Task/喷气孔群系", type = "required", force = false},
+    {id = "GreenForest", location = "cave", describe = "Green Forest/绿蘑菇森林群系", type = "required", force = false},
+    {id = "LichenLand", location = "cave", describe = "Lichen Land/苔藓地群系", type = "required", force = false},
+    {id = "Military", location = "cave", describe = "Military/军事区群系", type = "required", force = false},
+    {id = "MoonCaveForest", location = "cave", describe = "Moon Cave Forest/月亮洞窟群系", type = "required", force = false},
+    {id = "MudCave", location = "cave", describe = "Mud Cave/泥泞洞穴群系", type = "required", force = false},
+    {id = "MudLights", location = "cave", describe = "Mud Lights/泥泞光照区群系", type = "required", force = false},
+    {id = "MudPit", location = "cave", describe = "Mud Pit/泥坑区群系", type = "required", force = false},
+    {id = "MudWorld", location = "cave", describe = "Mud World/泥泞世界群系", type = "required", force = false},
+    {id = "RedForest", location = "cave", describe = "Red Forest/红蘑菇森林群系", type = "required", force = false},
+    {id = "Residential", location = "cave", describe = "Residential/住宅区群系", type = "required", force = false},
+    {id = "RockyLand", location = "cave", describe = "Rocky Land/石虾地群系", type = "required", force = false},
+    {id = "Sacred", location = "cave", describe = "Sacred/圣地群系", type = "required", force = false},
+    {id = "SacredAltar", location = "cave", describe = "Sacred Altar/圣地祭坛群系", type = "required", force = false},
+    {id = "SpillagmiteCaverns", location = "cave", describe = "Spillagmite Caverns/蛛网岩洞穴群系", type = "required", force = false},
+    {id = "TheLabyrinth", location = "cave", describe = "The Labyrinth/迷宫群系", type = "required", force = false},
+    {id = "ToadStoolTask1", location = "cave", describe = "Toad Stool Task 1/蟾蜍洞穴一群系", type = "required", force = false},
+    {id = "ToadStoolTask2", location = "cave", describe = "Toad Stool Task 2/蟾蜍洞穴二群系", type = "required", force = false},
+    {id = "ToadStoolTask3", location = "cave", describe = "Toad Stool Task 3/蟾蜍洞穴三群系", type = "required", force = false},
+
+    {id = "BatCloister", location = "cave", describe = "Bat Cloister/蝙蝠居处群系", type = "optional", force = false},
+    {id = "CaveJungle", location = "cave", describe = "Cave Jungle/洞穴丛林群系", type = "optional", force = false},
+    {id = "CaveSwamp", location = "cave", describe = "Cave Swamp/洞穴沼泽群系", type = "optional", force = false},
+    {id = "FungalNoiseForest", location = "cave", describe = "Fungal Noise Forest/混合蘑菇森林群系", type = "optional", force = false},
+    {id = "FungalNoiseMeadow", location = "cave", describe = "Fungal Noise Meadow/混合蘑菇草地群系", type = "optional", force = false},
+    {id = "MilitaryPits", location = "cave", describe = "Military Pits/军事小道群系", type = "optional", force = GetModConfigData("MilitaryPits")},
+    {id = "MoreAltars", location = "cave", describe = "More Altars/额外祭坛区群系", type = "optional", force = GetModConfigData("MoreAltars")},
+    {id = "MuddySacred", location = "cave", describe = "Muddy Sacred/泥泞圣地群系", type = "optional", force = GetModConfigData("MuddySacred")},
+    {id = "PleasantSinkhole", location = "cave", describe = "Pleasant Sinkhole/舒适落水洞群系", type = "optional", force = false},
+    {id = "RabbitCity", location = "cave", describe = "Rabbit City/兔人城群系", type = "optional", force = false},
+    {id = "RabbitSpiderWar", location = "cave", describe = "Rabbit Spider War/蛛兔战场群系", type = "optional", force = false},
+    {id = "RabbitTown", location = "cave", describe = "Rabbit Town/兔人镇群系", type = "optional", force = false},
+    {id = "Residential2", location = "cave", describe = "Residential 2/住宅区二群系", type = "optional", force = false},
+    {id = "Residential3", location = "cave", describe = "Residential 3/住宅区三群系", type = "optional", force = false},
+    {id = "SacredDanger", location = "cave", describe = "Sacred Danger/高危圣地群系", type = "optional", force = GetModConfigData("SacredDanger")},
+    {id = "SpiderLand", location = "cave", describe = "Spider Land/蜘蛛地群系", type = "optional", force = false},
+    {id = "SwampySinkhole", location = "cave", describe = "Swampy Sinkhole/沼泽化落水洞群系", type = "optional", force = false},
+    {id = "UndergroundForest", location = "cave", describe = "Underground Forest/地下森林群系", type = "optional", force = false},
 }
 
-for name, task in pairs(tasks.forest) do
-    local ModConfigData = GetModConfigData(name)
-    if ModConfigData == 1 then
-        table.insert(forest_tasks, task)
-    elseif ModConfigData == 0 then
-        table.insert(forest_cannottasks, task)
+local function RemoveTask(task_list, task_id)
+    local removed = false
+    for index = #task_list, 1, -1 do
+        if task_list[index] == task_id then
+            table.remove(task_list, index)
+            removed = true
+        end
     end
+    return removed
 end
 
-for name, task in pairs(tasks.caves) do
-    local ModConfigData = GetModConfigData(name)
-    if ModConfigData == 1 then
-        table.insert(caves_tasks, task)
-    elseif ModConfigData == 0 then
-        table.insert(caves_cannottasks, task)
-    end
-end
-
--- 创建通用处理函数
-local function ProcessLevel(level, task_list, cannot_list)
+local function ContainsTask(task_list, task_id)
     for _, task in ipairs(task_list) do
-        table.insert(level.tasks, task)
+        if task == task_id then
+            return true
+        end
     end
-    level.numoptionaltasks = math.max(level.numoptionaltasks - #task_list, 0)
-    level.optionaltasks = RemoveElementsFromA(level.optionaltasks, task_list, cannot_list)
+    return false
+end
+
+local function ProcessLevel(level)
+    for _, task in ipairs(tasks) do
+        if task.location == level.location then
+            if task.force == 1 then
+                local was_optional = RemoveTask(level.optionaltasks, task.id)
+                if not ContainsTask(level.tasks, task.id) then
+                    table.insert(level.tasks, task.id)
+                end
+                if was_optional then
+                    level.numoptionaltasks = math.max(level.numoptionaltasks - 1, 0)
+                end
+            elseif task.force == 0 then
+                RemoveTask(level.tasks, task.id)
+                RemoveTask(level.optionaltasks, task.id)
+            elseif task.force == 2 then
+                RemoveTask(level.tasks, task.id)
+                if not ContainsTask(level.optionaltasks, task.id) then
+                    table.insert(level.optionaltasks, task.id)
+                end
+            end
+        end
+    end
 end
 
 AddLevelPreInitAny(function(level)
-    if level.location == "forest" then
-        ProcessLevel(level, forest_tasks, forest_cannottasks)
-    end
-
-    if level.location == "cave" then
-        ProcessLevel(level, caves_tasks, caves_cannottasks)
-    end
+    ProcessLevel(level)
 end)
 
