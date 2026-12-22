@@ -10,8 +10,11 @@ name = translate({en = "Better Biomes", zh = "更好的地形(地图)"})
 
 --A description of the mod.
 description = translate({
-	en = '"Triple MacTusk" and "Killer Bee" will always spawn. \n "Secondary Deciduous Forest" and "Secondary Meteor Area" biomes are permanently disabled. \n Ruins are guaranteed to spawn "Military Pitst" and "Muddy Sacred" and "More Altars" and "Sacred Danger". \n You can disable this mod after world generation completes if you want.',
-	zh = "--> 必定出现 三海象平原 和 杀人蜂地块 \n --> 不再出现 第二桦树林 和 第二陨石区地形 \n --> 远古必定刷 军事矿坑、泥泞圣地、额外祭坛区、高危圣地 \n --> 你可以在地图生成之后取消这个mod"})
+	en = [[Server-only mod. Only the server needs to install and enable it.
+Default settings guarantee the Triple MacTusk and Killer Bee forest biomes, disable Secondary Deciduous and Secondary Meteor Area, and generate the Sacred ruins with the maximum number of rooms. More Altars, Sacred Danger, Military Pits, and Muddy Sacred remain random. Twiggy tree replacement is disabled by default.]],
+	zh = [[仅服务器端生效，客户端无需安装或启用。
+默认配置下，森林必定生成三海象平原和杀人蜂平原，不生成第二桦树林和第二陨石区；遗迹中的圣地生成最多的房间数量，额外祭坛区、高危圣地、军事矿坑和泥泞圣地保持随机生成。多枝树替换默认关闭。]]
+})
 
 
 --Who wrote this awesome mod?
@@ -26,7 +29,7 @@ api_version = 10
 dst_compatible = true
 
 --This lets clients know if they need to get the mod from the Steam Workshop to join the game
-all_clients_require_mod = true
+all_clients_require_mod = false
 
 --This determines whether it causes a server to be marked as modded (and shows in the mod list)
 client_only_mod = false

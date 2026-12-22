@@ -8,8 +8,12 @@ local modimport = modimport
 local AddSimPostInit = AddSimPostInit
 
 AddSimPostInit(function()
+    if not TheWorld or not TheWorld.ismastersim then
+        return
+    end
+
     -- print("tutu:世界天数:"..TheWorld.state.cycles)
-    if TheWorld and TheWorld.state.cycles > 0 then
+    if TheWorld.state.cycles > 0 then
         return
     end
 
