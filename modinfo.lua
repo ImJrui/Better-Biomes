@@ -11,9 +11,18 @@ name = translate({en = "Better Biomes", zh = "更好的地形(地图)"})
 --A description of the mod.
 description = translate({
 	en = [[Server-only mod. Only the server needs to install and enable it.
-Default settings guarantee the Triple MacTusk and Killer Bee forest biomes, disable Secondary Deciduous and Secondary Meteor Area, and generate the Sacred ruins with the maximum number of rooms. More Altars, Sacred Danger, Military Pits, and Muddy Sacred remain random. Twiggy tree replacement is disabled by default.]],
+Default settings guarantee the Triple MacTusk and Killer Bee forest biomes,
+disable Secondary Deciduous and Secondary Meteor Area,
+and generate the Sacred ruins with the maximum number of rooms.
+More Altars, Sacred Danger, Military Pits, and Muddy Sacred remain random.
+Twiggy tree replacement is disabled by default.]],
 	zh = [[仅服务器端生效，客户端无需安装或启用。
-默认配置下，森林必定生成三海象平原和杀人蜂平原，不生成第二桦树林和第二陨石区；遗迹中的圣地生成最多的房间数量，额外祭坛区、高危圣地、军事矿坑和泥泞圣地保持随机生成。多枝树替换默认关闭。]]
+默认配置下，
+森林必定生成三海象平原和杀人蜂平原，
+不生成第二桦树林和第二陨石区；
+遗迹中的圣地生成最多的房间数量，
+额外祭坛区、高危圣地、军事矿坑和泥泞圣地保持随机生成。
+多枝树替换默认关闭。]]
 })
 
 

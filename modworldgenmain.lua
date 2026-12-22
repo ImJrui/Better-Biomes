@@ -162,39 +162,32 @@ local function ContainsTask(task_list, task_id)
 end
 
 local function ProcessLevel(level)
-    local total_task_count = #level.tasks + #level.optionaltasks
-    local target_task_count = #level.tasks + level.numoptionaltasks
-
-    for _, task in ipairs(tasks) do
-        if task.location == level.location and task.force == 0 then
-            RemoveTask(level.tasks, task.id)
-            RemoveTask(level.optionaltasks, task.id)
-        end
-    end
+    local total_task_count = #level.tasks + level.numoptionaltasks
 
     for _, task in ipairs(tasks) do
         if task.location == level.location then
-            if task.force == 1 then
-                if ContainsTask(level.tasks, task.id) then
-                    RemoveTask(level.optionaltasks, task.id)
-                elseif #level.tasks < total_task_count
-                    and (ContainsTask(level.optionaltasks, task.id)
-                        or #level.tasks + #level.optionaltasks < total_task_count) then
-                    RemoveTask(level.optionaltasks, task.id)
-                    table.insert(level.tasks, task.id)
-                end
+            if task.force == 0 then
+                RemoveTask(level.tasks, task.id)
+                RemoveTask(level.optionaltasks, task.id)
             elseif task.force == 2 then
                 RemoveTask(level.tasks, task.id)
                 if not ContainsTask(level.optionaltasks, task.id) then
-                    if #level.tasks + #level.optionaltasks < total_task_count then
-                        table.insert(level.optionaltasks, task.id)
-                    end
+                    table.insert(level.optionaltasks, task.id)
                 end
             end
         end
     end
 
-    level.numoptionaltasks = math.max(0, math.min(target_task_count - #level.tasks, #level.optionaltasks))
+    for _, task in ipairs(tasks) do
+        if task.location == level.location and task.force == 1 then
+            RemoveTask(level.optionaltasks, task.id)
+            if not ContainsTask(level.tasks, task.id) and #level.tasks < total_task_count then
+                table.insert(level.tasks, task.id)
+            end
+        end
+    end
+
+    level.numoptionaltasks = math.max(0, math.min(total_task_count - #level.tasks, #level.optionaltasks))
 end
 
 AddLevelPreInitAny(function(level)
