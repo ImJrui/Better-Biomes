@@ -10,30 +10,73 @@ name = translate({en = "Better Biomes", zh = "更好的地形(地图)"})
 
 --A description of the mod.
 description = translate({
-	en = [[Server-only mod. Only the server needs to install and enable it.
-Default settings guarantee the Triple MacTusk and Killer Bee forest biomes,
-disable Secondary Deciduous and Secondary Meteor Area,
-and generate the Sacred ruins with the maximum number of rooms.
-More Altars, Sacred Danger, Military Pits, and Muddy Sacred remain random.
-Twiggy tree replacement is disabled by default.]],
+	en = [[Server-only mod. Clients do not need to install or enable it.
+
+You can configure whether the following biomes generate:
+
+Forest biomes:
+- Triple MacTusk
+- Killer Bee
+- Secondary Deciduous
+- Secondary Meteor Area
+- Pig Village
+- Frogs and bugs
+- Spider Quarry
+- Frog Ponds
+- Rocky
+- Moose Breeding Task
+
+Cave biomes:
+- More Altars
+- Sacred Danger
+- Military Pits
+- Muddy Sacred
+
+Choose whether the Sacred biome always generates the maximum number of rooms.
+
+Choose whether to replace twiggy trees with saplings at the start of the world.]],
 	zh = [[仅服务器端生效，客户端无需安装或启用。
-默认配置下，
-森林必定生成三海象平原和杀人蜂平原，
-不生成第二桦树林和第二陨石区；
-遗迹中的圣地生成最多的房间数量，
-额外祭坛区、高危圣地、军事矿坑和泥泞圣地保持随机生成。
-多枝树替换默认关闭。]]
+
+你可以配置是否生成以下地形：
+
+森林地形：
+- 三海象平原
+- 杀人蜂平原
+- 第二桦树林
+- 第二陨石区
+- 猪村森林
+- 蜜蜂池塘区
+- 蜘蛛矿区
+- 森林池塘区
+- 大矿区
+- 麋鹿鹅繁殖地
+
+洞穴地形：
+- 额外祭坛区
+- 高危圣地
+- 军事矿坑
+- 泥泞圣地
+
+选择是否让“圣地”地形总是生成最多的房间。
+
+选择是否在开局时将多枝树替换为树苗。]]
 })
 
 
 --Who wrote this awesome mod?
-author = "TUTU"
+author = "好想好想吃兔兔"
 
 --A version number so you can ask people if they are running an old version of your mod.
-version = "1.0.6"
+version = "1.0.7"
 
 --This lets other players know if your mod is out of date. This typically needs to be updated every time there's a new game update.
 api_version = 10
+
+if not folder_name:find("workshop-") then
+    name = name .. " - Dev"
+    version = version .. "-dev"
+    priority = priority - 1
+end
 
 dst_compatible = true
 
@@ -55,7 +98,7 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "MacTusk",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
 		label = translate({en = "Triple MacTusk", zh = "3海象平原"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},
@@ -67,8 +110,8 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "KillerBee",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
-		label = translate({en = "Killer Bee", zh = "杀人蜂平原"}),--游戏里显示的名字
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
+		label = translate({en = "Killer Bees", zh = "杀人蜂平原"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},
 					{description = translate({en = "Never",  zh = "从不"}), data = 0},
@@ -79,7 +122,7 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "SecondaryDeciduous",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
 		label = translate({en = "Secondary Deciduous", zh = "第二桦树林"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},
@@ -91,7 +134,7 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "SecondaryMeteor",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
 		label = translate({en = "Secondary Meteor Area", zh = "第二陨石区"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},
@@ -99,6 +142,78 @@ configuration_options={ --模组变量配置
 					{description = translate({en = "Random(Default)", zh = "随机(默认)"}), data = 2},
 				},
 		default = 0
+	},
+
+	{
+		name = "BefriendThePigs",--modworldgenmain脚本里调用变量
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
+		label = translate({en = "Pig Village", zh = "猪村森林"}),--游戏里显示的名字
+		options ={
+					{description = translate({en = "Always", zh = "总是"}), data = 1},
+					{description = translate({en = "Never",  zh = "从不"}), data = 0},
+					{description = translate({en = "Random(Default)", zh = "随机(默认)"}), data = 2},
+				},
+		default = 2
+	},
+
+	{
+		name = "FrogsAndBugs",--modworldgenmain脚本里调用变量
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
+		label = translate({en = "Frogs and bugs", zh = "蜜蜂池塘区"}),--游戏里显示的名字
+		options ={
+					{description = translate({en = "Always", zh = "总是"}), data = 1},
+					{description = translate({en = "Never",  zh = "从不"}), data = 0},
+					{description = translate({en = "Random(Default)", zh = "随机(默认)"}), data = 2},
+				},
+		default = 2
+	},
+
+	{
+		name = "KillTheSpiders",--modworldgenmain脚本里调用变量
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
+		label = translate({en = "Spider Quarry", zh = "蜘蛛矿区"}),--游戏里显示的名字
+		options ={
+					{description = translate({en = "Always", zh = "总是"}), data = 1},
+					{description = translate({en = "Never",  zh = "从不"}), data = 0},
+					{description = translate({en = "Random(Default)", zh = "随机(默认)"}), data = 2},
+				},
+		default = 2
+	},
+
+	{
+		name = "MagicMeadow",--modworldgenmain脚本里调用变量
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
+		label = translate({en = "Frog Ponds", zh = "森林池塘区"}),--游戏里显示的名字
+		options ={
+					{description = translate({en = "Always", zh = "总是"}), data = 1},
+					{description = translate({en = "Never",  zh = "从不"}), data = 0},
+					{description = translate({en = "Random(Default)", zh = "随机(默认)"}), data = 2},
+				},
+		default = 2
+	},
+
+	{
+		name = "MoleColonyRocks",--modworldgenmain脚本里调用变量
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
+		label = translate({en = "Rocky", zh = "大矿区"}),--游戏里显示的名字
+		options ={
+					{description = translate({en = "Always", zh = "总是"}), data = 1},
+					{description = translate({en = "Never",  zh = "从不"}), data = 0},
+					{description = translate({en = "Random(Default)", zh = "随机(默认)"}), data = 2},
+				},
+		default = 2
+	},
+
+	{
+		name = "MooseBreedingTask",--modworldgenmain脚本里调用变量
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
+		label = translate({en = "Moose Breeding Task", zh = "麋鹿鹅繁殖地"}),--游戏里显示的名字
+		options ={
+					{description = translate({en = "Always", zh = "总是"}), data = 1},
+					{description = translate({en = "Never",  zh = "从不"}), data = 0},
+					{description = translate({en = "Random(Default)", zh = "随机(默认)"}), data = 2},
+				},
+		default = 2
 	},
 
 	{name = "Title",label = translate({en = "RUINS", zh = "遗迹"}),options = {{description = "", data = ""},}, default = "",},
@@ -116,7 +231,7 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "MoreAltars",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
 		label = translate({en = "More Altars", zh = "额外祭坛区"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},
@@ -128,7 +243,7 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "SacredDanger",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
 		label = translate({en = "Sacred Danger", zh = "高危圣地"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},
@@ -140,7 +255,7 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "MilitaryPits",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
 		label = translate({en = "Military Pits", zh = "军事矿坑"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},
@@ -152,7 +267,7 @@ configuration_options={ --模组变量配置
 	
 	{
 		name = "MuddySacred",--modmain脚本里调用变量
-		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否产生这个群落"}),
+		hover = translate({en = "Control whether this biome spawns during map generation", zh = "选择是否生成这个群落"}),
 		label = translate({en = "Muddy Sacred", zh = "泥泞圣地"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Always", zh = "总是"}), data = 1},

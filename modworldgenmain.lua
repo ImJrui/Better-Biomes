@@ -76,16 +76,16 @@ local tasks = {
     {id = "Speak to the king", location = "forest", describe = "Speak to the king/猪王树林群系", type = "required", force = false},
     {id = "Squeltch", location = "forest", describe = "Squeltch/大沼泽群系", type = "required", force = false},
 
-    {id = "Befriend the pigs", location = "forest", describe = "Befriend the pigs/猪村森林群系", type = "optional", force = false},
-    {id = "Frogs and bugs", location = "forest", describe = "Frogs and bugs/蜜蜂池塘区群系", type = "optional", force = false},
-    {id = "Kill the spiders", location = "forest", describe = "Kill the spiders/蜘蛛矿区群系", type = "optional", force = false},
-    {id = "Killer bees!", location = "forest", describe = "Killer bees!/杀人蜂平原群系", type = "optional", force = GetModConfigData("KillerBee")},
-    {id = "Magic meadow", location = "forest", describe = "Magic meadow/森林池塘区群系", type = "optional", force = false},
-    {id = "Make a Beehat", location = "forest", describe = "Make a Beehat/繁花陨石区群系", type = "optional", force = GetModConfigData("SecondaryMeteor")},
-    {id = "Mole Colony Deciduous", location = "forest", describe = "Mole Colony Deciduous/鼹鼠桦树林群系", type = "optional", force = GetModConfigData("SecondaryDeciduous")},
-    {id = "Mole Colony Rocks", location = "forest", describe = "Mole Colony Rocks/大矿区群系", type = "optional", force = false},
-    {id = "MooseBreedingTask", location = "forest", describe = "Moose Breeding Task/麋鹿鹅繁殖地群系", type = "optional", force = false},
-    {id = "The hunters", location = "forest", describe = "The hunters/海象平原群系", type = "optional", force = GetModConfigData("MacTusk")},
+    {id = "Befriend the pigs", location = "forest", describe = "Pig Village/猪村森林群系", type = "optional", force = GetModConfigData("BefriendThePigs")},
+    {id = "Frogs and bugs", location = "forest", describe = "Frogs and bugs/蜜蜂池塘区群系", type = "optional", force = GetModConfigData("FrogsAndBugs")},
+    {id = "Kill the spiders", location = "forest", describe = "Spider Quarry/蜘蛛矿区群系", type = "optional", force = GetModConfigData("KillTheSpiders")},
+    {id = "Killer bees!", location = "forest", describe = "Killer Bees/杀人蜂平原群系", type = "optional", force = GetModConfigData("KillerBee")},
+    {id = "Magic meadow", location = "forest", describe = "Frog Ponds/森林池塘区群系", type = "optional", force = GetModConfigData("MagicMeadow")},
+    {id = "Make a Beehat", location = "forest", describe = "Secondary Meteor Area/繁花陨石区群系", type = "optional", force = GetModConfigData("SecondaryMeteor")},
+    {id = "Mole Colony Deciduous", location = "forest", describe = "Secondary Deciduous/鼹鼠桦树林群系", type = "optional", force = GetModConfigData("SecondaryDeciduous")},
+    {id = "Mole Colony Rocks", location = "forest", describe = "Rocky/大矿区群系", type = "optional", force = GetModConfigData("MoleColonyRocks")},
+    {id = "MooseBreedingTask", location = "forest", describe = "Moose Breeding Task/麋鹿鹅繁殖地群系", type = "optional", force = GetModConfigData("MooseBreedingTask")},
+    {id = "The hunters", location = "forest", describe = "Triple MacTusk/海象平原群系", type = "optional", force = GetModConfigData("MacTusk")},
 
     {id = "ArchiveMaze", location = "cave", describe = "Archive Maze/远古档案馆群系", type = "required", force = false},
     {id = "AtriumMaze", location = "cave", describe = "Atrium Maze/中庭群系", type = "required", force = false},
@@ -190,7 +190,15 @@ local function ProcessLevel(level)
     level.numoptionaltasks = math.max(0, math.min(total_task_count - #level.tasks, #level.optionaltasks))
 end
 
+local function PrintLevelTasks(level)
+    print("[Better Biomes] level: " .. tostring(level.location))
+    print("[Better Biomes] tasks (" .. #level.tasks .. "): " .. table.concat(level.tasks, ", "))
+    print("[Better Biomes] optionaltasks (" .. #level.optionaltasks .. "): " .. table.concat(level.optionaltasks, ", "))
+    print("[Better Biomes] numoptionaltasks: " .. tostring(level.numoptionaltasks))
+end
+
 AddLevelPreInitAny(function(level)
     ProcessLevel(level)
+    PrintLevelTasks(level)
 end)
 

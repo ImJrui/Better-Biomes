@@ -28,9 +28,9 @@ AddSimPostInit(function()
             end
         end
         if success then
-            print("The twiggy trees have been replaced by saplings.")
+            print("[Better Biomes]The twiggy trees have been replaced by saplings.")
         else
-            print("No twiggy tree found.")
+            print("[Better Biomes]No twiggy tree found.")
         end
     end
 end)
