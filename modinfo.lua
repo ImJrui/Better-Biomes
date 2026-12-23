@@ -15,22 +15,10 @@ description = translate({
 You can configure whether the following biomes generate:
 
 Forest biomes:
-- Triple MacTusk
-- Killer Bee
-- Secondary Deciduous
-- Secondary Meteor Area
-- Pig Village
-- Frogs and bugs
-- Spider Quarry
-- Frog Ponds
-- Rocky
-- Moose Breeding Task
+- Triple MacTusk/Killer Bee/Secondary Deciduous/Secondary Meteor Area/Pig Village/Frogs and bugs/Spider Quarry/Frog Ponds/Rocky/Moose Breeding Task
 
 Cave biomes:
-- More Altars
-- Sacred Danger
-- Military Pits
-- Muddy Sacred
+- More Altars/Sacred Danger/Military Pits/Muddy Sacred
 
 Choose whether the Sacred biome always generates the maximum number of rooms.
 
@@ -40,22 +28,10 @@ Choose whether to replace twiggy trees with saplings at the start of the world.]
 你可以配置是否生成以下地形：
 
 森林地形：
-- 三海象平原
-- 杀人蜂平原
-- 第二桦树林
-- 第二陨石区
-- 猪村森林
-- 蜜蜂池塘区
-- 蜘蛛矿区
-- 森林池塘区
-- 大矿区
-- 麋鹿鹅繁殖地
+- 三海象平原/杀人蜂平原/第二桦树林/第二陨石区/猪村森林/蜜蜂池塘区/蜘蛛矿区/森林池塘区/大矿区/麋鹿鹅繁殖地
 
 洞穴地形：
-- 额外祭坛区
-- 高危圣地
-- 军事矿坑
-- 泥泞圣地
+- 额外祭坛区/高危圣地/军事矿坑/泥泞圣地
 
 选择是否让“圣地”地形总是生成最多的房间。
 
