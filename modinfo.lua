@@ -281,8 +281,8 @@ configuration_options={ --模组变量配置
 
 	{
 		name = "RemoveTwiggyTree",--modmain脚本里调用变量
-		hover = translate({en = "No longer generate twiggy tree worlds", zh = "不再生成多枝树世界"}),
-		label = translate({en = "Remove Twiggy Tree", zh = "移除多枝树"}),--游戏里显示的名字
+		hover = translate({en = "Replace twiggy tree with saplings", zh = "将多枝树替换为树苗"}),
+		label = translate({en = "Replace Twiggy Tree", zh = "替换多枝树"}),--游戏里显示的名字
 		options ={	
 					{description = translate({en = "Enable", zh = "启用"}), data = true},
 					{description = translate({en = "Disable(Default)",  zh = "禁用(默认)"}), data = false},
