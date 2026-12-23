@@ -69,13 +69,15 @@ author = "好想好想吃兔兔"
 --A version number so you can ask people if they are running an old version of your mod.
 version = "1.0.7"
 
+priority =-20  --模组优先级0-10 mod 加载的顺序   0最后载入  覆盖大值
+
 --This lets other players know if your mod is out of date. This typically needs to be updated every time there's a new game update.
 api_version = 10
 
 if not folder_name:find("workshop-") then
     name = name .. " - Dev"
     version = version .. "-dev"
-    priority = priority - 1
+	priority = priority - 1
 end
 
 dst_compatible = true
@@ -88,9 +90,6 @@ client_only_mod = false
 
 --This lets people search for servers with this mod by these tags
 server_filter_tags = {"map", "biome"}
-
-
-priority =-20  --模组优先级0-10 mod 加载的顺序   0最后载入  覆盖大值
 
 configuration_options={ --模组变量配置
 
