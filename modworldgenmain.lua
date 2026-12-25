@@ -171,37 +171,42 @@ local function ProcessLevel(level)
         return
     end
 
-    local total_task_count = #level.tasks + level.numoptionaltasks
+    local _tasks = level.tasks or {}
+    local _optionaltasks = level.optionaltasks or {}
+    local total_task_count = #_tasks + (level.numoptionaltasks or 0)
 
     for _, task in ipairs(level_tasks) do
         if task.force == 0 then
-            RemoveTask(level.tasks, task.id)
-            RemoveTask(level.optionaltasks, task.id)
+            RemoveTask(_tasks, task.id)
+            RemoveTask(_optionaltasks, task.id)
         elseif task.force == 2 then
-            RemoveTask(level.tasks, task.id)
-            if not ContainsTask(level.optionaltasks, task.id) then
-                table.insert(level.optionaltasks, task.id)
+            RemoveTask(_tasks, task.id)
+            if not ContainsTask(_optionaltasks, task.id) then
+                table.insert(_optionaltasks, task.id)
             end
         end
     end
 
     for _, task in ipairs(level_tasks) do
         if task.force == 1 then
-            RemoveTask(level.optionaltasks, task.id)
-            if not ContainsTask(level.tasks, task.id) and #level.tasks < total_task_count then
-                table.insert(level.tasks, task.id)
+            RemoveTask(_optionaltasks, task.id)
+            if not ContainsTask(_tasks, task.id) and #_tasks < total_task_count then
+                table.insert(_tasks, task.id)
             end
         end
     end
 
-    level.numoptionaltasks = math.max(0, math.min(total_task_count - #level.tasks, #level.optionaltasks))
+    level.numoptionaltasks = math.max(0, math.min(total_task_count - #_tasks, #_optionaltasks))
 end
 
 local function PrintLevelTasks(level)
+    local _tasks = level.tasks or {}
+    local _optionaltasks = level.optionaltasks or {}
+
     print("[Better Biomes] level: " .. tostring(level.location))
-    print("[Better Biomes] tasks (" .. #level.tasks .. "): " .. table.concat(level.tasks, ", "))
-    print("[Better Biomes] optionaltasks (" .. #level.optionaltasks .. "): " .. table.concat(level.optionaltasks, ", "))
-    print("[Better Biomes] numoptionaltasks: " .. tostring(level.numoptionaltasks))
+    print("[Better Biomes] tasks (" .. #_tasks .. "): " .. table.concat(_tasks, ", "))
+    print("[Better Biomes] optionaltasks (" .. #_optionaltasks .. "): " .. table.concat(_optionaltasks, ", "))
+    print("[Better Biomes] numoptionaltasks: " .. tostring(level.numoptionaltasks or 0))
 end
 
 AddLevelPreInitAny(function(level)

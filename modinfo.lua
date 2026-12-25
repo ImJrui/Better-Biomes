@@ -43,7 +43,7 @@ Choose whether to replace twiggy trees with saplings at the start of the world.]
 author = "好想好想吃兔兔"
 
 --A version number so you can ask people if they are running an old version of your mod.
-version = "1.0.7"
+version = "1.0.8"
 
 priority =-20  --模组优先级0-10 mod 加载的顺序   0最后载入  覆盖大值
 
